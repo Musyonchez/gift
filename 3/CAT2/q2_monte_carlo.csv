@@ -1,0 +1,6 @@
+process,ADF rejects unit root,KPSS rejects stationarity,ADF keeps & KPSS rejects,both reject
+AR(0.5) stationary,1.0,0.048,0.0,0.048
+near unit root phi=0.98,0.998,0.494,0.002,0.492
+random walk (unit root),0.032,0.97,0.946,0.024
+AR(0.5) + level break,1.0,1.0,0.0,1.0
+AR(0.5) + linear trend,1.0,1.0,0.0,1.0

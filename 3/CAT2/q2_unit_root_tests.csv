@@ -1,0 +1,19 @@
+series,test,lags,statistic,p_value
+meantemp,ADF-BIC (const),4,-3.32942,0.01361
+meantemp,ADF-AIC (const),10,-2.37532,0.14883
+meantemp,ADF-MAIC (const),10,-2.37532,0.14883
+meantemp,ADF-BIC (const+trend),4,-3.3083,0.0649
+meantemp,KPSS (level),25,0.11465,0.1
+meantemp,KPSS (trend),25,0.08943,0.1
+meanpressure,ADF-BIC (const),5,-3.07633,0.02836
+meanpressure,ADF-AIC (const),10,-2.33917,0.15965
+meanpressure,ADF-MAIC (const),10,-2.33917,0.15965
+meanpressure,ADF-BIC (const+trend),5,-3.09764,0.10679
+meanpressure,KPSS (level),25,0.12214,0.1
+meanpressure,KPSS (trend),25,0.08936,0.1
+meanpressure RAW (with bad values),ADF-BIC (const),0,-39.5349,0.0
+meanpressure RAW (with bad values),ADF-AIC (const),0,-39.5349,0.0
+meanpressure RAW (with bad values),ADF-MAIC (const),23,-7.75246,0.0
+meanpressure RAW (with bad values),ADF-BIC (const+trend),0,-39.52475,0.0
+meanpressure RAW (with bad values),KPSS (level),2,0.07454,0.1
+meanpressure RAW (with bad values),KPSS (trend),2,0.05798,0.1

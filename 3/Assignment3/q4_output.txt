@@ -1,0 +1,158 @@
+Monash FRED-MD, series T19: 728 monthly values, start stamp '1959-01-01 00-00-00', 1959-01-01 to 2019-08-01, missing 0
+first 67936, last 163922, min 67649, max 163922
+
+=== 1. Unit-root tests on log series and its differences ===
+  d=0: ADF stat    0.492 p=0.9968 (lags 11) | KPSS stat 0.994 p=0.010 (lags 17) | sd 0.27485
+  d=1: ADF stat   -3.101 p=0.02647 (lags 19) | KPSS stat 2.824 p=0.010 (lags 2) | sd 0.00269
+  d=2: ADF stat  -11.458 p=5.63e-21 (lags 18) | KPSS stat 0.045 p=0.100 (lags 32) | sd 0.00420
+Differencing order chosen by repeated KPSS (level, 5%): 2
+mean of differenced series 0.000011, s.e. (naive) 0.000156
+ACF lags 1-12 : [-0.589  0.074  0.025  0.032 -0.101  0.046  0.067 -0.092  0.062 -0.037
+  0.037 -0.047]
+PACF lags 1-12: [-0.589 -0.418 -0.296 -0.141 -0.209 -0.246 -0.118 -0.142 -0.083 -0.11
+ -0.06  -0.07 ]
+
+Full grid p,q=0..5, with/without drift: 72 models, 66 converged
+  Top 5 by AIC:
+ p  q  drift   AIC  AICc    BIC
+ 3  5  False 82.70 82.95 123.99
+ 5  4  False 83.15 83.46 129.03
+ 2  4  False 83.31 83.47 115.42
+ 4  5  False 83.70 84.01 129.58
+ 5  1  False 84.04 84.20 116.15
+  Top 5 by AICc:
+ p  q  drift   AIC  AICc    BIC
+ 3  5  False 82.70 82.95 123.99
+ 5  4  False 83.15 83.46 129.03
+ 2  4  False 83.31 83.47 115.42
+ 4  5  False 83.70 84.01 129.58
+ 5  1  False 84.04 84.20 116.15
+  Top 5 by BIC:
+ p  q  drift   AIC  AICc    BIC
+ 0  2  False 91.31 91.35 105.08
+ 1  2  False 90.59 90.65 108.94
+ 0  3  False 91.44 91.50 109.79
+ 2  1  False 94.09 94.14 112.44
+ 2  2  False 90.99 91.07 113.93
+
+Stepwise search: path [(2, 2, True), (2, 2, False), (3, 3, False)] -> best ARIMA(3,2,3) drift=False after 20 fits (AICc 83.89)
+Cost of going from k=8 to k=9 parameters: n=726: AIC 2.00, AICc 2.051, BIC 6.59 | n=60: AIC 2.00, AICc 2.78, BIC 4.09
+
+Root screen (reject AR-MA root distance <= 0.10 or AR root modulus <= 1.01):
+ p  q  drift   AICc     BIC  root_gap  admissible
+ 3  5  False 82.953 123.990     0.008       False
+ 5  4  False 83.458 129.026     0.018       False
+ 2  4  False 83.468 115.424     0.017       False
+ 4  5  False 84.010 129.577     0.002       False
+ 5  1  False 84.196 116.153     1.065        True
+ 3  5   True 84.804 130.372     0.008       False
+ 5  2  False 85.196 121.696     0.967        True
+ 5  3  False 85.878 126.915     0.984        True
+Rejected minimum-AICc model ARIMA(3,2,5): AR root moduli [1.089 1.002 1.002], MA root moduli [3.2   1.028 1.007 1.007 1.08 ], root gap 0.008
+
+Top two candidates: ['ARIMA(5,2,1)', 'ARIMA(0,2,2)']
+
+=== 2. Diagnostics ===
+
+--- ARIMA(5,2,1)  (series in 100*log differences)
+        estimate  std error  t ratio       p
+ar.L1    -0.3171     0.0327  -9.6935  0.0000
+ar.L2    -0.1447     0.0425  -3.4059  0.0007
+ar.L3    -0.0699     0.0409  -1.7086  0.0875
+ar.L4    -0.0811     0.0373  -2.1753  0.0296
+ar.L5    -0.1482     0.0347  -4.2709  0.0000
+ma.L1    -0.9607     0.0120 -80.1687  0.0000
+sigma2    0.0641     0.0023  27.5965  0.0000
+  AR root moduli: [1.435 1.435 1.465 1.495 1.495]  MA root moduli: [1.041]
+  closest AR-MA root distance: 1.065
+  m=12: Ljung-Box Q=7.30 (df 6) p=0.294 | LB on z^2 Q=18.60 p=0.09871 | ARCH-LM=9.77 p=0.6365
+  m=24: Ljung-Box Q=35.52 (df 18) p=0.008134 | LB on z^2 Q=35.76 p=0.05796 | ARCH-LM=18.63 p=0.7716
+  m=36: Ljung-Box Q=54.76 (df 30) p=0.003776 | LB on z^2 Q=46.33 p=0.1161 | ARCH-LM=23.94 p=0.9382
+  Jarque-Bera=271.9 p=9.01e-60; Shapiro-Wilk W=0.9722 p=1.81e-10; skew=0.040; excess kurtosis=3.007
+  |z|>3: 7 of 721 (normal expectation 1.9); largest |z| = 5.44 on 2000-01-01
+  residual ACF lags outside 95% band: {24: np.float64(-0.164), 28: np.float64(0.085)}
+  residual sd first half 1.123, second half 0.852
+
+--- ARIMA(0,2,2)  (series in 100*log differences)
+        estimate  std error  t ratio    p
+ma.L1    -1.2910     0.0300 -42.9807  0.0
+ma.L2     0.3099     0.0298  10.4027  0.0
+sigma2    0.0655     0.0023  28.2628  0.0
+  AR root moduli: []  MA root moduli: [1.028 3.138]
+  m=12: Ljung-Box Q=21.31 (df 10) p=0.01906 | LB on z^2 Q=19.67 p=0.07368 | ARCH-LM=9.88 p=0.6261
+  m=24: Ljung-Box Q=50.59 (df 22) p=0.0004871 | LB on z^2 Q=33.56 p=0.09271 | ARCH-LM=18.09 p=0.7985
+  m=36: Ljung-Box Q=79.99 (df 34) p=1.424e-05 | LB on z^2 Q=44.75 p=0.1503 | ARCH-LM=26.58 p=0.8737
+  Jarque-Bera=282.7 p=4.02e-62; Shapiro-Wilk W=0.9712 p=9.48e-11; skew=0.053; excess kurtosis=3.060
+  |z|>3: 7 of 724 (normal expectation 2.0); largest |z| = 5.42 on 2000-01-01
+  residual ACF lags outside 95% band: {5: np.float64(-0.117), 7: np.float64(0.082), 24: np.float64(-0.17), 28: np.float64(0.109), 30: np.float64(-0.073), 38: np.float64(0.092)}
+  residual sd first half 1.127, second half 0.844
+
+=== 3. Forecasting with ARIMA(5,2,1) ===
+psi weights 0-11: [1.     0.7222 0.7048 0.7198 0.6952 0.6156 0.7252 0.7443 0.767  0.7987
+ 0.8262 0.8328]
+psi weight at h=24: 1.1043
+          2019-09-01  2019-11-01  2020-02-01  2020-08-01  2021-02-01  2021-08-01
+point       163938.0    164065.0    164400.0    165148.0    165892.0    166638.0
+lo80 psi    163407.0    163310.0    163419.0    163728.0    164029.0    164315.0
+hi80 psi    164471.0    164823.0    165387.0    166581.0    167776.0    168995.0
+lo80 sim    163394.0    163300.0    163374.0    163643.0    163875.0    164139.0
+hi80 sim    164420.0    164840.0    165445.0    166665.0    167869.0    169120.0
+lo95 psi    163126.0    162912.0    162903.0    162981.0    163051.0    163098.0
+hi95 psi    164754.0    165226.0    165911.0    167344.0    168782.0    170255.0
+lo95 sim    163132.0    162883.0    162850.0    162904.0    162868.0    162866.0
+hi95 sim    164755.0    165501.0    166182.0    167610.0    169100.0    170689.0
+s.e. (log scale) psi-weight vs simulation at h=1, 12, 24: [0.00253 0.00674 0.01096] [0.00264 0.00724 0.01181]
+
+--- Rolling-window coverage (orders held fixed, parameters re-estimated at each origin) ---
+47 origins, 1994-09-01 to 2017-09-01, every 6 months, horizons 1-24
+      method  nominal  horizon  coverage  mean width (log)    n
+psi Gaussian       80        1    0.9362            0.0068   47
+psi Gaussian       80        3    0.9149            0.0095   47
+psi Gaussian       80        6    0.8298            0.0124   47
+psi Gaussian       80       12    0.8511            0.0178   47
+psi Gaussian       80       24    0.8298            0.0288   47
+psi Gaussian       80 all 1-24    0.8484            0.0182 1128
+psi Gaussian       95        1    1.0000            0.0104   47
+psi Gaussian       95        3    1.0000            0.0146   47
+psi Gaussian       95        6    0.9574            0.0189   47
+psi Gaussian       95       12    0.9787            0.0272   47
+psi Gaussian       95       24    0.9362            0.0441   47
+psi Gaussian       95 all 1-24    0.9672            0.0279 1128
+  simulation       80        1    0.9362            0.0066   47
+  simulation       80        3    0.8936            0.0097   47
+  simulation       80        6    0.8511            0.0130   47
+  simulation       80       12    0.8936            0.0193   47
+  simulation       80       24    0.8936            0.0318   47
+  simulation       80 all 1-24    0.8865            0.0198 1128
+  simulation       95        1    1.0000            0.0116   47
+  simulation       95        3    1.0000            0.0162   47
+  simulation       95        6    0.9574            0.0212   47
+  simulation       95       12    0.9787            0.0306   47
+  simulation       95       24    0.9574            0.0492   47
+  simulation       95 all 1-24    0.9752            0.0312 1128
+Binomial s.e. with 47 independent origins: 80% level 0.058, 95% level 0.032
+
+Coverage (psi Gaussian, all horizons) by sub-period:
+  origins 1994-2000 (n=13): 80% -> 0.843, 95% -> 0.981
+  origins 2001-2007 (n=14): 80% -> 0.926, 95% -> 0.997
+  origins 2008-2010 (n=6): 80% -> 0.500, 95% -> 0.799
+  origins 2011-2017 (n=14): 80% -> 0.926, 95% -> 0.997
+
+=== Sensitivity to the differencing order ===
+d=1 ACF lags 1,2,3,6,12,24: [-0.218  0.007  0.05   0.078  0.011 -0.134]
+d=2 lag-1 autocorrelation: -0.589 (values below -0.5 are a warning sign of over-differencing)
+Best admissible d=1 model by AICc: ARIMA(2,1,2) + drift (information criteria are not comparable across different d)
+  AR root moduli [1.357 1.357]
+  Ljung-Box m=12 p=0.0001576
+  Ljung-Box m=24 p=9.534e-08
+  Ljung-Box m=36 p=1.898e-12
+Rolling comparison on the same origins (RMSE of log forecasts; Gaussian psi-weight interval coverage):
+               model  h  RMSE(log)  cover 80  cover 95  95% width (log)
+        ARIMA(5,2,1)  1     0.0019    0.9362    1.0000           0.0104
+        ARIMA(5,2,1)  6     0.0046    0.8298    0.9574           0.0189
+        ARIMA(5,2,1) 12     0.0063    0.8511    0.9787           0.0272
+        ARIMA(5,2,1) 24     0.0107    0.8298    0.9362           0.0441
+ARIMA(2,1,2) + drift  1     0.0019    0.9149    1.0000           0.0106
+ARIMA(2,1,2) + drift  6     0.0060    0.7872    0.9149           0.0222
+ARIMA(2,1,2) + drift 12     0.0100    0.6383    0.8936           0.0312
+ARIMA(2,1,2) + drift 24     0.0184    0.4894    0.7660           0.0439

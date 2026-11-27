@@ -1,0 +1,9 @@
+series,KPSS lags,KPSS stat at d=0,d*,corr with original,obs lost,ADF-AIC p at d*
+meantemp,4,0.55544,0.02,0.99983,18,0.14605
+meantemp,7,0.35248,0.0,1.0,0,0.14883
+meantemp,23,0.12352,0.0,1.0,0,0.14883
+meantemp,25,0.11465,0.0,1.0,0,0.14883
+meanpressure,4,0.59038,0.45,0.61403,48,0.01137
+meanpressure,7,0.37555,0.0,1.0,0,0.15965
+meanpressure,23,0.13167,0.0,1.0,0,0.15965
+meanpressure,25,0.12214,0.0,1.0,0,0.15965

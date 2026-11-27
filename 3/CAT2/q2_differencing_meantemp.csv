@@ -1,0 +1,5 @@
+transform,n,obs lost,KPSS stat,KPSS p,ADF p,corr with original,lag-1 ac
+original (d=0),1575,0,0.11465,0.1,0.01361,1.0,0.97413
+(1-B) first difference,1574,1,0.06454,0.1,0.0,0.10894,-0.15637
+(1-B^365) seasonal,1210,365,0.42031,0.0684,0.0,0.19301,0.7336
+frac d*=0.01,1566,9,0.10069,0.1,0.03223,0.99998,0.97207

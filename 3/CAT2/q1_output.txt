@@ -1,0 +1,100 @@
+Rows: 366 | span: 2024-05-14 to 2025-05-14
+Missing dates: 0 | duplicated dates: 0
+Columns with missing values: {'preciptype': 102}
+         temp     dew  humidity  precip_mm
+count  366.00  366.00    366.00     366.00
+mean    19.88   12.70     66.39       0.84
+std      1.55    2.02      9.62       2.74
+min     15.83    3.78     32.80       0.00
+25%     18.94   11.39     60.20       0.00
+50%     20.00   12.83     67.55       0.00
+75%     20.83   14.39     73.60       0.18
+max     23.44   15.89     86.40      24.00
+
+Lag-k diagnostics (temperature)
+  k=  1: usable pairs=365  correlation=0.859
+  k=  7: usable pairs=359  correlation=0.636
+  k= 30: usable pairs=336  correlation=0.414
+  k=365: usable pairs=  1  correlation=undefined
+
+Monthly summary (first and last months are partial)
+             temp   dew  humidity  precip_mm  days  rain_days
+2024-05-01  20.1  15.2      74.8       39.6    18          5
+2024-06-01  18.3  12.7      71.4       15.1    30          2
+2024-07-01  17.9  12.7      73.0       40.3    31          6
+2024-08-01  18.1  11.9      69.1        1.5    31          0
+2024-09-01  19.4  11.5      63.6       10.5    30          4
+2024-10-01  20.5  11.9      60.8       14.8    31          3
+2024-11-01  20.0  13.9      70.4       36.0    30          4
+2024-12-01  20.4  13.2      66.3       13.6    31          2
+2025-01-01  20.7  11.7      59.5       27.0    31          4
+2025-02-01  21.9  10.1      51.0        0.3    28          0
+2025-03-01  21.4  13.2      63.0       43.5    31          6
+2025-04-01  20.2  14.6      72.7       37.1    30          4
+2025-05-01  19.7  14.5      74.2       29.1    14          6
+Total rain in the file: 308 mm
+
+Regime (mean) shifts in temp:
+  2024-05-14 to 2024-06-17: mean 19.62
+  2024-06-18 to 2024-09-07: mean 17.90
+  2024-09-08 to 2025-05-14: mean 20.57
+
+Regime (mean) shifts in dew:
+  2024-05-14 to 2025-05-14: mean 12.70
+
+=== Check: own STL vs statsmodels STL (period 7, s.window 11) ===
+  trend     correlation 0.9986  mean abs diff 0.0248 C
+  seasonal  correlation 0.9749  mean abs diff 0.0300 C
+  remainder correlation 0.9889  mean abs diff 0.0399 C
+  weekly STL: F_T=0.837 F_S=0.197; days with robustness weight < 0.5: 23
+MSTL(7,183): own vs statsmodels trend correlation 0.635, remainder correlation 0.059
+  period   7: F_T=0.881 F_S=0.416 seasonal amplitude=2.48 C
+  period 183: F_T=0.881 F_S=0.930 seasonal amplitude=5.68 C
+
+Injected +8 C spike on 3 days: largest trend distortion  non-robust 3.422 C, robust 0.426 C
+
+=== Does variance grow with the level? (31-day windows) ===
+  humidity: corr(rolling mean, rolling sd) = -0.695; slope of log(sd) on log(mean) over 12 blocks = -1.63 (log transform is ideal near +1)
+  dew     : corr(rolling mean, rolling sd) = -0.666; slope of log(sd) on log(mean) over 12 blocks = -2.31 (log transform is ideal near +1)
+  series        model  F_T (STL7)  F_S (STL7)  F_T (MSTL)  F_S weekly  F_S 183  RMSE original units  corr(level,|resid|)
+humidity     additive       0.759       0.087       0.466       0.222    0.945                2.167               -0.015
+humidity log-additive       0.784       0.103       0.132       0.054    0.649                5.738               -0.099
+     dew     additive       0.775       0.103       0.054       0.042    0.706                1.090               -0.051
+     dew log-additive       0.723       0.084       0.021       0.061    0.640                1.132               -0.184
+
+=== Sensitivity of F_T and F_S (humidity, additive) ===
+ period     setting value   F_T   F_S
+      7    s.window     7 0.735 0.122
+      7    s.window    11 0.759 0.087
+      7    s.window    15 0.758 0.054
+      7    s.window    25 0.759 0.040
+      7    s.window    35 0.791 0.044
+      7    s.window   101 0.793 0.040
+      7 inner/outer   1/0 0.828 0.218
+      7 inner/outer   2/0 0.830 0.219
+      7 inner/outer   5/0 0.830 0.219
+      7 inner/outer   1/5 0.760 0.092
+      7 inner/outer   2/1 0.812 0.186
+      7 inner/outer   2/5 0.759 0.087
+      7 inner/outer  2/15 0.749 0.068
+      7 inner/outer  5/15 0.749 0.068
+    183    s.window     7 0.207 0.837
+    183    s.window    11 0.730 0.982
+    183    s.window    15 0.630 0.970
+    183    s.window    25 0.107 0.653
+    183    s.window    35 0.771 0.986
+    183    s.window   101 0.536 0.963
+    183 inner/outer   1/0 1.000 1.000
+    183 inner/outer   2/0 1.000 1.000
+    183 inner/outer   5/0 1.000 1.000
+    183 inner/outer   1/5 1.000 1.000
+    183 inner/outer   2/1 1.000 1.000
+    183 inner/outer   2/5 0.730 0.982
+    183 inner/outer  2/15 0.089 0.603
+    183 inner/outer  5/15 0.106 0.626
+
+=== Harmonic regression check (few parameters, one year of data) ===
+  temp      R^2: annual wave 0.504 | half-year wave 0.080 | both 0.584
+  dew       R^2: annual wave 0.062 | half-year wave 0.250 | both 0.311
+  humidity  R^2: annual wave 0.203 | half-year wave 0.147 | both 0.349
+  precip_mm R^2: annual wave 0.157 | half-year wave 0.154 | both 0.310  (15-day smoothed rain)

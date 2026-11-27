@@ -1,0 +1,158 @@
+Train rows 1462, test rows 114, duplicated dates: [datetime.date(2017, 1, 1)]
+      date  meantemp   humidity  wind_speed  meanpressure
+2017-01-01 10.000000 100.000000    0.000000        1016.0
+2017-01-01 15.913043  85.869565    2.743478          59.0
+Combined: 1575 days, 2013-01-01 to 2017-04-24, missing days 0
+Impossible pressure values (outside 960-1050 hPa): 10
+date
+2016-03-28    7679.33
+2016-06-09     938.07
+2016-07-24     946.31
+2016-08-02     310.44
+2016-08-14     633.90
+2016-08-16      -3.04
+2016-09-24    1352.62
+2016-11-17    1350.30
+2016-11-28      12.05
+2017-01-01      59.00
+
+=== Unit-root and stationarity tests (KPSS p-values are bounded to [0.01, 0.10]) ===
+                            series                  test  lags  statistic  p_value
+                          meantemp       ADF-BIC (const)     4    -3.3294   0.0136
+                          meantemp       ADF-AIC (const)    10    -2.3753   0.1488
+                          meantemp      ADF-MAIC (const)    10    -2.3753   0.1488
+                          meantemp ADF-BIC (const+trend)     4    -3.3083   0.0649
+                          meantemp          KPSS (level)    25     0.1146   0.1000
+                          meantemp          KPSS (trend)    25     0.0894   0.1000
+                      meanpressure       ADF-BIC (const)     5    -3.0763   0.0284
+                      meanpressure       ADF-AIC (const)    10    -2.3392   0.1596
+                      meanpressure      ADF-MAIC (const)    10    -2.3392   0.1596
+                      meanpressure ADF-BIC (const+trend)     5    -3.0976   0.1068
+                      meanpressure          KPSS (level)    25     0.1221   0.1000
+                      meanpressure          KPSS (trend)    25     0.0894   0.1000
+meanpressure RAW (with bad values)       ADF-BIC (const)     0   -39.5349   0.0000
+meanpressure RAW (with bad values)       ADF-AIC (const)     0   -39.5349   0.0000
+meanpressure RAW (with bad values)      ADF-MAIC (const)    23    -7.7525   0.0000
+meanpressure RAW (with bad values) ADF-BIC (const+trend)     0   -39.5248   0.0000
+meanpressure RAW (with bad values)          KPSS (level)     2     0.0745   0.1000
+meanpressure RAW (with bad values)          KPSS (trend)     2     0.0580   0.1000
+
+Zivot-Andrews (unit root vs one break in level):
+  meantemp: stat=-3.602 p=0.6128 break at 2015-03-15
+  meanpressure: stat=-3.336 p=0.7763 break at 2015-03-09
+
+After removing annual harmonics + linear trend:
+  meantemp: ADF p=6.25e-29; KPSS stat=0.183 p=0.100; lag-1 autocorrelation=0.720; seasonal R^2=0.908
+  meanpressure: ADF p=2.908e-25; KPSS stat=0.288 p=0.100; lag-1 autocorrelation=0.768; seasonal R^2=0.891
+
+=== Monte Carlo: how often each test rejects at 5% (500 replications, n=1500) ===
+                process  ADF rejects unit root  KPSS rejects stationarity  ADF keeps & KPSS rejects  both reject
+     AR(0.5) stationary                  1.000                      0.048                     0.000        0.048
+near unit root phi=0.98                  0.998                      0.494                     0.002        0.492
+random walk (unit root)                  0.032                      0.970                     0.946        0.024
+  AR(0.5) + level break                  1.000                      1.000                     0.000        1.000
+ AR(0.5) + linear trend                  1.000                      1.000                     0.000        1.000
+
+Check recursion against the Gamma-function formula, d=0.4, first 6 weights:
+  recursion: [ 1.       -0.4      -0.12     -0.064    -0.0416   -0.029952]
+  gamma    : [ 1.       -0.4      -0.12     -0.064    -0.0416   -0.029952]
+  max difference over 50 terms: 8.59e-17
+
+--- meantemp: minimum d with KPSS non-rejection (window threshold 1e-3): d* = 0.01
+             transform    n  obs lost  KPSS stat  KPSS p  ADF p  corr with original  lag-1 ac
+        original (d=0) 1575         0     0.1146  0.1000 0.0136              1.0000    0.9741
+(1-B) first difference 1574         1     0.0645  0.1000 0.0000              0.1089   -0.1564
+    (1-B^365) seasonal 1210       365     0.4203  0.0684 0.0000              0.1930    0.7336
+          frac d*=0.01 1566         9     0.1007  0.1000 0.0322              1.0000    0.9721
+  grid:
+    d  KPSS stat  KPSS p  ADF p  corr with original  obs lost
+0.05      0.096     0.1  0.015               0.998        40
+0.15      0.115     0.1  0.072               0.962        71
+0.25      0.110     0.1  0.008               0.880        70
+0.35      0.112     0.1  0.000               0.756        60
+0.45      0.114     0.1  0.000               0.613        48
+0.55      0.115     0.1  0.000               0.477        38
+0.65      0.134     0.1  0.000               0.362        29
+0.75      0.104     0.1  0.000               0.274        21
+0.85      0.069     0.1  0.000               0.208        14
+0.95      0.074     0.1  0.000               0.148         7
+  Sensitivity of d* to the weight threshold:
+    threshold 0.01: d*=0.01  window=2
+    threshold 0.001: d*=0.01  window=10
+    threshold 0.0005: d*=0.01  window=20
+
+--- meanpressure: minimum d with KPSS non-rejection (window threshold 1e-3): d* = 0.01
+             transform    n  obs lost  KPSS stat  KPSS p  ADF p  corr with original  lag-1 ac
+        original (d=0) 1575         0     0.1221    0.10 0.0284              1.0000    0.9746
+(1-B) first difference 1574         1     0.0500    0.10 0.0000              0.1120    0.1048
+    (1-B^365) seasonal 1210       365     0.8125    0.01 0.0000              0.1445    0.7514
+          frac d*=0.01 1566         9     0.1326    0.10 0.0305              1.0000    0.9730
+  grid:
+    d  KPSS stat  KPSS p  ADF p  corr with original  obs lost
+0.05      0.190     0.1  0.013               0.998        40
+0.15      0.251     0.1  0.000               0.961        71
+0.25      0.242     0.1  0.000               0.876        70
+0.35      0.230     0.1  0.000               0.751        60
+0.45      0.196     0.1  0.000               0.614        48
+0.55      0.219     0.1  0.000               0.479        38
+0.65      0.189     0.1  0.000               0.370        29
+0.75      0.138     0.1  0.000               0.282        21
+0.85      0.078     0.1  0.000               0.216        14
+0.95      0.076     0.1  0.000               0.153         7
+  Sensitivity of d* to the weight threshold:
+    threshold 0.01: d*=0.01  window=2
+    threshold 0.001: d*=0.01  window=10
+    threshold 0.0005: d*=0.01  window=20
+
+GPH estimates of the memory parameter d (m = n^power):
+  meantemp     raw            m= 39: d=0.743 (s.e. 0.119)
+  meantemp     raw            m=119: d=0.580 (s.e. 0.063)
+  meantemp     raw            via first difference (m=n^0.5): d=1.199
+  meantemp     deseasonalised m= 39: d=0.234 (s.e. 0.119)
+  meantemp     deseasonalised m=119: d=0.218 (s.e. 0.063)
+  meantemp     deseasonalised via first difference (m=n^0.5): d=0.236
+  meanpressure raw            m= 39: d=0.686 (s.e. 0.119)
+  meanpressure raw            m=119: d=0.571 (s.e. 0.063)
+  meanpressure raw            via first difference (m=n^0.5): d=0.940
+  meanpressure deseasonalised m= 39: d=-0.036 (s.e. 0.119)
+  meanpressure deseasonalised m=119: d=0.094 (s.e. 0.063)
+  meanpressure deseasonalised via first difference (m=n^0.5): d=-0.005
+
+Durbin-Levinson vs statsmodels (meantemp, 60 lags): max |ACF diff| 1.11e-16, max |PACF diff| vs 'ldb' 1.14e-14, vs OLS 0.0231
+
+meantemp level: ACF lags 1-5 [0.973 0.953 0.936 0.926 0.916]  ACF(30)=0.729  PACF lags 1-8 [0.973 0.125 0.074 0.128 0.055 0.051 0.013 0.052]; Bartlett s.e. lag1=0.025, lag60=0.199
+
+meantemp (1-B): ACF lags 1-5 [-0.156 -0.069 -0.115 -0.026 -0.018]  ACF(30)=0.027  PACF lags 1-8 [-0.156 -0.095 -0.146 -0.083 -0.067 -0.029 -0.06  -0.016]; Bartlett s.e. lag1=0.025, lag60=0.027
+
+meanpressure level: ACF lags 1-5 [0.974 0.943 0.925 0.915 0.905]  ACF(30)=0.760  PACF lags 1-8 [ 0.974 -0.123  0.271  0.078  0.052  0.074  0.02   0.046]; Bartlett s.e. lag1=0.025, lag60=0.205
+
+meanpressure (1-B): ACF lags 1-5 [ 0.105 -0.274 -0.148 -0.008 -0.017]  ACF(30)=0.052  PACF lags 1-8 [ 0.105 -0.288 -0.089 -0.064 -0.084 -0.03  -0.051 -0.081]; Bartlett s.e. lag1=0.025, lag60=0.029
+
+meantemp deseasonalised: ACF lags 1-5 [0.72  0.53  0.384 0.306 0.246]  ACF(30)=0.091  PACF lags 1-8 [ 0.72   0.026 -0.014  0.059  0.012  0.008 -0.023  0.016]; Bartlett s.e. lag1=0.025, lag60=0.049
+
+AR(2): phi=(0.6,0.25)
+  theoretical ACF 1-6 [0.8   0.73  0.638 0.565 0.499 0.441]
+  theoretical PACF 1-6 [ 0.8   0.25 -0.   -0.    0.    0.  ]
+
+MA(2): theta=(0.7,0.4)
+  theoretical ACF 1-6 [0.594 0.242 0.    0.    0.    0.   ]
+  theoretical PACF 1-6 [ 0.594 -0.17  -0.107  0.14  -0.056 -0.016]
+
+ARMA(1,1): phi=0.7, theta=0.4
+  theoretical ACF 1-6 [0.819 0.573 0.401 0.281 0.197 0.138]
+  theoretical PACF 1-6 [ 0.819 -0.294  0.116 -0.046  0.018 -0.007]
+
+=== KPSS bandwidth sensitivity (5% critical value 0.463) ===
+      series  KPSS lags  KPSS stat at d=0   d*  corr with original  obs lost  ADF-AIC p at d*
+    meantemp          4            0.5554 0.02              0.9998        18           0.1460
+    meantemp          7            0.3525 0.00              1.0000         0           0.1488
+    meantemp         23            0.1235 0.00              1.0000         0           0.1488
+    meantemp         25            0.1146 0.00              1.0000         0           0.1488
+meanpressure          4            0.5904 0.45              0.6140        48           0.0114
+meanpressure          7            0.3756 0.00              1.0000         0           0.1596
+meanpressure         23            0.1317 0.00              1.0000         0           0.1596
+meanpressure         25            0.1221 0.00              1.0000         0           0.1596
+
+Smallest d on a 0.01 grid at which ADF-AIC (max 25 lags) rejects at 5% and stays rejected for the next two steps:
+  meantemp: d=0.23, p=0.0494, corr with original=0.900
+  meanpressure: d=0.18, p=0.0487, corr with original=0.941
