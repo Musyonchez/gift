@@ -2,6 +2,8 @@
 
 This guide explains what is in this folder, how to work through it, and how to package and submit it.
 
+**Just submitting?** The files are ready in `handin/`. Go to section 6.
+
 **Folder 3 holds two independent pieces of work.** Package and submit them separately.
 
 | | CAT 2 | Assignment 3 |
@@ -28,6 +30,7 @@ Both briefs ask for two things: **code** and **written documentation**.
 | `build_report.py` | Creates the Word report | Only if you need to rebuild it |
 | `report_helpers.py` | Shared code for both report builders | No, but both need it |
 | `data/` | The downloaded datasets | Glance at them |
+| `handin/` | The files to submit, one subfolder per paper (section 7) | Yes, before submitting |
 | `requirements.txt` | Python packages needed | Used once, when installing |
 | `README.md` | Short run instructions and data links | Quick reference |
 
@@ -134,57 +137,44 @@ Some scripts take a while because they fit many models. Each prints its results 
 
 ## 6. Finishing each report
 
+Everything to be submitted is in `handin/`. **Edit the reports in `handin/`**, because those are the copies you upload:
+
+- `handin/CAT2/CAT2_Report.docx`
+- `handin/Assignment3/Assignment3_Report.docx`
+
 Do this for **both** reports:
 
 1. Add your name and student ID on the first page.
 2. Rewrite the **AI-use note** at the end so it states truthfully what you did and what AI did. The draft was produced with AI help. **Check what your lecturer allows before submitting**, especially for the CAT.
 3. Read the whole report in Word. Check that tables and figures fit the pages. The layout has not been checked.
 4. Make sure you can explain every method and result.
-5. Save and close Word. A leftover file starting with `~$` means the document is still open; do not include it.
+5. Save and close Word. A file starting with `~$` is a temporary Word file that normally means the document is still open; do not upload it.
 
-## 7. Packaging
+The reports in `CAT2/` and `Assignment3/` are the working originals. Edits made in `handin/` do not change them.
 
-Make a separate package for each paper. **Always copy files, never move them**, so the originals stay intact.
-
-Check your course page first for the required file names, file types and upload method. They are not given in this folder, so the names below are suggestions. Replace `Surname_StudentID` with your own details.
-
-Keep the folder structure shown. The code will not find the data if the files are rearranged.
-
-### Package A: CAT 2
+## 7. What to submit (already packaged)
 
 ```
-Surname_StudentID_CAT2/
-├── requirements.txt
-├── report_helpers.py
-├── CAT2/              (copy the whole folder, without any __pycache__)
-└── data/
-    ├── nairobi/
-    └── delhi/
+handin/
+├── CAT2/
+│   ├── CAT2_Report.docx
+│   └── CAT2_Code_Package.zip
+└── Assignment3/
+    ├── Assignment3_Report.docx
+    └── Assignment3_Code_Package.zip
 ```
 
-### Package B: Assignment 3
+Each paper has two files: the written report and a ZIP with the code and data. You only need the one subfolder for the paper you are submitting.
 
-```
-Surname_StudentID_Assignment3/
-├── requirements.txt
-├── report_helpers.py
-├── Assignment3/       (copy the whole folder, without any __pycache__)
-└── data/
-    ├── jfsm/
-    └── monash/
-```
+**What is in each ZIP:** the paper's scripts, saved output, result tables and figures, `requirements.txt`, `report_helpers.py`, and the data files the code reads. The report is not inside the ZIP, so editing it does not require a new ZIP.
 
-### Steps (Windows)
+**Tested:** both ZIPs were unzipped into empty folders and all their scripts, including `build_report.py`, ran without errors on the computer where they were made. This does not guarantee they will run with different Python or package versions.
 
-1. Somewhere outside the work folders, such as your Desktop, create the package folder.
-2. Copy in the items shown above. Create the `data` folder and copy only that paper's two data folders into it.
-3. Test the copy: make a second copy of the package, and in that second one run the commands from section 5. This protects your finished report.
-4. Right-click the original package folder, then choose **Compress to ZIP file** (or **Send to > Compressed (zipped) folder**).
-5. Also copy the report on its own next to the ZIP, and rename it `Surname_StudentID_CAT2_Report.docx` or `Surname_StudentID_Assignment3_Report.docx`.
+**If you change any code or data,** the ZIP does not update by itself. Rebuild it from the changed files, keeping the same folder layout, then test it again.
 
-You should end up with two files per paper: one ZIP and one Word report.
+**File names:** check your course page for the required names, file types and upload method. They are not given in this folder. If there is no rule, a clear choice is to put `Surname_StudentID_` in front of each file name.
 
-The Kenya data file is large (about 20 MB before zipping). If your upload page has a size limit and the ZIP is too big, ask the lecturer whether you may leave out the data and give the download links in `README.md`.
+**Size limit:** if a ZIP is too big for the upload page, ask the lecturer whether you may leave out the data and give the download links in `README.md`.
 
 ## 8. Submitting
 
@@ -192,11 +182,12 @@ For each paper:
 
 - [ ] Correct assignment page on the course site
 - [ ] Deadline checked
+- [ ] Opened the matching `handin/` subfolder
 - [ ] Name and student ID added
 - [ ] AI-use note is truthful
-- [ ] Code tested from a copy of the package
-- [ ] ZIP opened once to confirm its contents
-- [ ] Report matches the paper: CAT 2 files go to CAT 2, Assignment 3 files go to Assignment 3
+- [ ] Report saved and Word closed
+- [ ] ZIP opened once to confirm its contents (do not edit inside it)
+- [ ] CAT 2 files go to CAT 2, Assignment 3 files go to Assignment 3
 - [ ] Both files uploaded and the final submit button pressed
 - [ ] Confirmation saved (receipt, email or screenshot)
 - [ ] Backup of exactly what you uploaded kept
